@@ -14,6 +14,7 @@ class PokemonSystem
 end
 
 MenuHandlers.add(:options_menu, :dynamic_music, {
+  "page"        => :audio,
   "name"        => _INTL("Dynamic Music"),
   "order"       => 25,
   "type"        => (defined?(EnumOption) ? EnumOption : :array),

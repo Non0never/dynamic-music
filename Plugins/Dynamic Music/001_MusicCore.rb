@@ -232,7 +232,8 @@ module DynamicMusicEngine
     battle.battlers.any? do |b|
       next false unless b && b.opposes? && !b.fainted?
       first, last = battle.pbTeamIndexRangeFromBattlerIndex(b.index)
-      battle.pbParty(b.index)[first...last].count { |pkmn| pkmn&.able? } == 1
+      team = battle.pbParty(b.index)[first...last]
+      team.count { |pkmn| pkmn && !pkmn.egg? } > 1 && team.count { |pkmn| pkmn&.able? } == 1
     end
   end
 
@@ -527,7 +528,7 @@ class Battle
   end
 end
 
-class Battle::Scene
+(defined?(Battle::Visuals) ? Battle::Visuals : Battle::Scene).class_eval do
   unless method_defined?(:dynmusic_pbUpdate)
     alias_method :dynmusic_pbUpdate, :pbUpdate
   end
